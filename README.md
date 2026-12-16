@@ -20,7 +20,8 @@ A laptop-sized copy of Revolut's PRAGMA (arXiv 2604.08649), trained from scratch
 ## Run it on a Mac
 
 ```bash
-cd ~/Projects/pragma-mini
+git clone https://github.com/raheeldeal/training-small-models.git
+cd training-small-models
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
