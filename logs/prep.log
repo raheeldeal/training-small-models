@@ -1,0 +1,16 @@
+read 38,764,930 rows, columns: ['client_id', 'event_time', 'amount', 'event_type', 'event_subtype', 'currency', 'src_type11', 'src_type12', 'dst_type11', 'dst_type12', 'src_type21', 'src_type22', 'src_type31', 'src_type32']
+id column: client_id   time column: event_time
+  field amount           numeric     vocab=36
+  field event_type       categorical vocab=58
+  field event_subtype    categorical vocab=63
+  field currency         categorical vocab=16
+  field src_type11       categorical vocab=63
+  field src_type12       categorical vocab=265
+  field dst_type11       categorical vocab=69
+  field dst_type12       categorical vocab=325
+  field src_type21       categorical vocab=3003
+  field src_type22       categorical vocab=88
+  field src_type31       categorical vocab=1725
+  field src_type32       categorical vocab=89
+saved 38,764,930 events for 98,721 clients to data/prepared
+folds: {np.int8(0): np.int64(20032), np.int8(1): np.int64(19598), np.int8(2): np.int64(19652), np.int8(3): np.int64(19697), np.int8(4): np.int64(19742)}

@@ -1,0 +1,7 @@
+{'eval_fold': 4, 'n_train_rows': 10222, 'n_eval_rows': 3000, 'n_train_clients': 8259, 'n_eval_clients': 2783, 'base_rate_eval': {'target_1': 0.006666666666666667, 'target_2': 0.0013333333333333333, 'target_3': 0.004, 'target_4': 0.004333333333333333}, 'overlap_clients': 0}
+    target_1: AUC 0.5402  CI 0.450-0.651  (eval positives 20)
+    target_2: AUC 0.8536  CI 0.743-0.971  (eval positives 4)
+    target_3: AUC 0.5903  CI 0.435-0.728  (eval positives 12)
+    target_4: AUC 0.6555  CI 0.493-0.792  (eval positives 13)
+PRAGMA frozen embedding + linear: mean AUC 0.6599
+wrote /private/tmp/claude-501/s/969938783365/scratchpad/probe_mid.json

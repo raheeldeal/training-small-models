@@ -1,0 +1,9 @@
+{'eval_fold': 4, 'n_train_rows': 150000, 'n_eval_rows': 236904, 'n_train_clients': 68771, 'n_eval_clients': 19742, 'base_rate_eval': {'target_1': 0.004626346536993888, 'target_2': 0.0005318610069901732, 'target_3': 0.0036723736196940535, 'target_4': 0.0025917671293013205}, 'overlap_clients': 0}
+baseline: building aggregate features
+  features (150000, 493) in 61s
+    target_1: AUC 0.7750  CI 0.765-0.787  (eval positives 1096)
+    target_2: AUC 0.7669  CI 0.713-0.810  (eval positives 126)
+    target_3: AUC 0.7768  CI 0.764-0.789  (eval positives 870)
+    target_4: AUC 0.8233  CI 0.808-0.836  (eval positives 614)
+BASELINE aggregates+logreg mean AUC 0.7855
+wrote results/baseline.json

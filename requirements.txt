@@ -1,0 +1,12 @@
+torch>=2.3
+numpy
+pandas
+pyarrow
+scikit-learn
+huggingface_hub
+matplotlib
+datasets
+jupyter
+nbformat
+nbconvert
+ipykernel

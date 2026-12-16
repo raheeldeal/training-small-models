@@ -1,0 +1,6 @@
+device=mps params=3.94M fields=12 pretrain_clients=77,400 val_clients=1,579 max_len=128 batch=32
+step     100  train 21.357  2.47 it/s
+step     200  train 10.045  2.55 it/s
+step     300  train 6.929  2.54 it/s
+step     500  train 4.897  val 4.321  lr 2.51e-04  2.55 it/s  0.05h
+done: 700 steps in 0.08h

@@ -1,0 +1,9 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+downloaded ./data/raw/MBD-mini/client_split.tar.gz 0.00 GB
+extracted client_split.tar.gz (1007 members)
+downloaded ./data/raw/MBD-mini/targets.tar.gz 0.01 GB
+extracted targets.tar.gz (442 members)
+downloaded ./data/raw/MBD-mini/detail.tar.gz 1.97 GB
+extracted detail.tar.gz (408 members)
+done -> data/raw/MBD-mini
+next: python scripts/inspect_data.py data/raw/MBD-mini

@@ -1,0 +1,14 @@
+data/
+runs/
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+*.npy
+*.tmp
+# checkpoints: only final.pt is kept (small); resumable training state is not
+checkpoints/*
+!checkpoints/final.pt
+results/fast/
+results/emb_chunks/
+results/cv_index.parquet
+results/cv_fold4_preds.npz

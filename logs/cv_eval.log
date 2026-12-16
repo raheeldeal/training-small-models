@@ -1,0 +1,119 @@
+05:03:11 index: 1,184,652 rows, 98,721 clients (18,036 label rows dropped: no events/fold); rows per fold {0: 240384, 1: 235176, 2: 235824, 3: 236364, 4: 236904}
+05:03:11 leakage check passed on 3000 sampled rows (all used events < cutoff, next event >= cutoff)
+05:03:14   aggregates 1/237 chunks (3s)
+05:03:17   aggregates 41/237 chunks (6s)
+05:03:21   aggregates 81/237 chunks (9s)
+05:03:24   aggregates 121/237 chunks (13s)
+05:03:28   aggregates 161/237 chunks (16s)
+05:03:31   aggregates 201/237 chunks (20s)
+05:03:37 features saved results/agg_all.npy in 26s
+  chunk0 embedded 25,600  (380/s)
+05:05:52 embedded chunk 1/24 (378/s)
+  chunk1 embedded 25,600  (380/s)
+05:08:04 embedded chunk 2/24 (378/s)
+  chunk2 embedded 25,600  (362/s)
+05:10:20 embedded chunk 3/24 (367/s)
+  chunk3 embedded 25,600  (366/s)
+05:12:46 embedded chunk 4/24 (343/s)
+  chunk4 embedded 25,600  (131/s)
+05:17:19 embedded chunk 5/24 (183/s)
+  chunk5 embedded 25,600  (244/s)
+05:20:09 embedded chunk 6/24 (293/s)
+  chunk6 embedded 25,600  (106/s)
+05:30:10 embedded chunk 7/24 (83/s)
+05:32:54 index: 1,184,652 rows, 98,721 clients (18,036 label rows dropped: no events/fold); rows per fold {0: 240384, 1: 235176, 2: 235824, 3: 236364, 4: 236904}
+05:32:54 features cached
+  chunk7 embedded 25,600  (358/s)
+05:35:16 embedded chunk 8/24 (360/s)
+  chunk8 embedded 25,600  (351/s)
+05:37:35 embedded chunk 9/24 (361/s)
+  chunk9 embedded 25,600  (382/s)
+05:39:49 embedded chunk 10/24 (373/s)
+05:39:49 chunk limit reached; exiting so the next run starts with fresh memory
+05:39:54 index: 1,184,652 rows, 98,721 clients (18,036 label rows dropped: no events/fold); rows per fold {0: 240384, 1: 235176, 2: 235824, 3: 236364, 4: 236904}
+05:39:54 features cached
+  chunk10 embedded 25,600  (377/s)
+05:42:09 embedded chunk 11/24 (376/s)
+  chunk11 embedded 25,600  (380/s)
+05:44:19 embedded chunk 12/24 (385/s)
+  chunk12 embedded 25,600  (394/s)
+05:46:25 embedded chunk 13/24 (395/s)
+05:46:25 chunk limit reached; exiting so the next run starts with fresh memory
+05:46:28 index: 1,184,652 rows, 98,721 clients (18,036 label rows dropped: no events/fold); rows per fold {0: 240384, 1: 235176, 2: 235824, 3: 236364, 4: 236904}
+05:46:28 features cached
+  chunk13 embedded 25,600  (394/s)
+05:48:37 embedded chunk 14/24 (393/s)
+  chunk14 embedded 25,600  (392/s)
+05:50:45 embedded chunk 15/24 (393/s)
+  chunk15 embedded 25,600  (392/s)
+05:52:53 embedded chunk 16/24 (389/s)
+05:52:53 chunk limit reached; exiting so the next run starts with fresh memory
+05:52:56 index: 1,184,652 rows, 98,721 clients (18,036 label rows dropped: no events/fold); rows per fold {0: 240384, 1: 235176, 2: 235824, 3: 236364, 4: 236904}
+05:52:56 features cached
+  chunk16 embedded 25,600  (385/s)
+05:55:21 embedded chunk 17/24 (350/s)
+  chunk17 embedded 25,600  (338/s)
+05:57:56 embedded chunk 18/24 (323/s)
+  chunk18 embedded 25,600  (311/s)
+06:00:23 embedded chunk 19/24 (339/s)
+06:00:23 chunk limit reached; exiting so the next run starts with fresh memory
+06:00:25 index: 1,184,652 rows, 98,721 clients (18,036 label rows dropped: no events/fold); rows per fold {0: 240384, 1: 235176, 2: 235824, 3: 236364, 4: 236904}
+06:00:25 features cached
+  chunk19 embedded 25,600  (402/s)
+06:02:31 embedded chunk 20/24 (403/s)
+  chunk20 embedded 25,600  (402/s)
+06:04:36 embedded chunk 21/24 (402/s)
+  chunk21 embedded 25,600  (402/s)
+06:06:40 embedded chunk 22/24 (402/s)
+06:06:40 chunk limit reached; exiting so the next run starts with fresh memory
+06:06:43 index: 1,184,652 rows, 98,721 clients (18,036 label rows dropped: no events/fold); rows per fold {0: 240384, 1: 235176, 2: 235824, 3: 236364, 4: 236904}
+06:06:43 features cached
+  chunk22 embedded 25,600  (404/s)
+06:08:48 embedded chunk 23/24 (404/s)
+  chunk23 embedded 25,600  (401/s)
+06:10:15 embedded chunk 24/24 (400/s)
+06:10:19 embeddings saved results/emb_all.npy
+06:11:26 fold 0 target_1 pos=1058: a=0.7471  b=0.7740  c=0.7166  d=0.8274  e=0.8256
+06:12:06 fold 0 target_2 pos=132: a=0.8437  b=0.8549  c=0.7983  d=0.8751  e=0.8702
+06:13:06 fold 0 target_3 pos=932: a=0.7750  b=0.7861  c=0.7386  d=0.8555  e=0.8516
+06:14:20 fold 0 target_4 pos=631: a=0.7798  b=0.8253  c=0.7527  d=0.8470  e=0.8334
+06:14:20 fold 0 done in 240s mean AUC: {'a_linear_emb': 0.786400263959069, 'b_logreg_agg': 0.8100706006363153, 'c_gbm_emb': 0.7515720251894122, 'd_gbm_agg': 0.8512560640556286, 'e_gbm_emb_agg': 0.8451928628214161}
+06:15:37 fold 1 target_1 pos=1053: a=0.7471  b=0.7662  c=0.7093  d=0.8220  e=0.8182
+06:16:23 fold 1 target_2 pos=106: a=0.8165  b=0.8364  c=0.7640  d=0.8518  e=0.8550
+06:17:33 fold 1 target_3 pos=912: a=0.7690  b=0.7800  c=0.7287  d=0.8615  e=0.8535
+06:18:56 fold 1 target_4 pos=583: a=0.8039  b=0.8392  c=0.7876  d=0.8635  e=0.8530
+06:18:56 fold 1 done in 276s mean AUC: {'a_linear_emb': 0.7841271299554274, 'b_logreg_agg': 0.8054512669063145, 'c_gbm_emb': 0.7473830257884354, 'd_gbm_agg': 0.8496927617483035, 'e_gbm_emb_agg': 0.8449219720021868}
+06:20:05 fold 2 target_1 pos=1106: a=0.7476  b=0.7659  c=0.7092  d=0.8211  e=0.8173
+06:20:43 fold 2 target_2 pos=116: a=0.8182  b=0.8243  c=0.7821  d=0.8705  e=0.8690
+06:21:54 fold 2 target_3 pos=883: a=0.7814  b=0.7911  c=0.7300  d=0.8675  e=0.8653
+06:23:13 fold 2 target_4 pos=604: a=0.8060  b=0.8236  c=0.7666  d=0.8567  e=0.8453
+06:23:13 fold 2 done in 257s mean AUC: {'a_linear_emb': 0.7883105070580643, 'b_logreg_agg': 0.8012037420461903, 'c_gbm_emb': 0.7469812999712364, 'd_gbm_agg': 0.8539507405435511, 'e_gbm_emb_agg': 0.8492374731422109}
+06:24:29 fold 3 target_1 pos=994: a=0.7453  b=0.7780  c=0.7111  d=0.8268  e=0.8234
+06:25:08 fold 3 target_2 pos=96: a=0.8505  b=0.8500  c=0.7912  d=0.8962  e=0.8842
+06:26:18 fold 3 target_3 pos=929: a=0.7687  b=0.7949  c=0.7205  d=0.8618  e=0.8582
+06:27:35 fold 3 target_4 pos=619: a=0.8006  b=0.8442  c=0.7685  d=0.8658  e=0.8532
+06:27:35 fold 3 done in 262s mean AUC: {'a_linear_emb': 0.7912849733759795, 'b_logreg_agg': 0.8167508374269704, 'c_gbm_emb': 0.7477998721554256, 'd_gbm_agg': 0.8626736620469087, 'e_gbm_emb_agg': 0.8547522111158938}
+06:28:44 fold 4 target_1 pos=1096: a=0.7405  b=0.7758  c=0.7088  d=0.8261  e=0.8224
+06:29:21 fold 4 target_2 pos=126: a=0.7937  b=0.7837  c=0.7358  d=0.8600  e=0.8645
+06:30:33 fold 4 target_3 pos=870: a=0.7664  b=0.7776  c=0.7172  d=0.8563  e=0.8541
+06:31:54 fold 4 target_4 pos=614: a=0.7839  b=0.8215  c=0.7744  d=0.8516  e=0.8442
+06:31:54 fold 4 done in 258s mean AUC: {'a_linear_emb': 0.7711362893228917, 'b_logreg_agg': 0.7896338655406887, 'c_gbm_emb': 0.7340654599632312, 'd_gbm_agg': 0.8484950448648254, 'e_gbm_emb_agg': 0.8462977597198108}
+| method | t1 | t2 | t3 | t4 | mean (5-fold, +/- std) | clean fold 4 | fold-4 95% CI |
+|---|---|---|---|---|---|---|---|
+| a. Linear probe, embeddings | 0.746 / 0.740 | 0.825 / 0.794 | 0.772 / 0.766 | 0.795 / 0.784 | 0.7843 +/- 0.0078 | 0.7711 | 0.754-0.786 |
+| b. Logreg, aggregates | 0.772 / 0.776 | 0.830 / 0.784 | 0.786 / 0.778 | 0.831 / 0.822 | 0.8046 +/- 0.0102 | 0.7896 | 0.773-0.806 |
+| c. GBM, embeddings | 0.711 / 0.709 | 0.774 / 0.736 | 0.727 / 0.717 | 0.770 / 0.774 | 0.7456 +/- 0.0067 | 0.7341 | 0.717-0.748 |
+| d. GBM, aggregates | 0.825 / 0.826 | 0.871 / 0.860 | 0.861 / 0.856 | 0.857 / 0.852 | 0.8532 +/- 0.0057 | 0.8485 | 0.836-0.862 |
+| e. GBM, embeddings + aggregates | 0.821 / 0.822 | 0.869 / 0.864 | 0.857 / 0.854 | 0.846 / 0.844 | 0.8481 +/- 0.0041 | 0.8463 | 0.836-0.858 |
+
+Per-label cells are `5-fold mean / fold 4`.
+
+| fold | clients | rows | pos target_1 | pos target_2 | pos target_3 | pos target_4 | a | b | c | d | e (mean AUC) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 20,032 | 240,384 | 1058 | 132 | 932 | 631 | 0.7864 | 0.8101 | 0.7516 | 0.8513 | 0.8452 |
+| 1 | 19,598 | 235,176 | 1053 | 106 | 912 | 583 | 0.7841 | 0.8055 | 0.7474 | 0.8497 | 0.8449 |
+| 2 | 19,652 | 235,824 | 1106 | 116 | 883 | 604 | 0.7883 | 0.8012 | 0.7470 | 0.8540 | 0.8492 |
+| 3 | 19,697 | 236,364 | 994 | 96 | 929 | 619 | 0.7913 | 0.8168 | 0.7478 | 0.8627 | 0.8548 |
+| 4 (clean) | 19,742 | 236,904 | 1096 | 126 | 870 | 614 | 0.7711 | 0.7896 | 0.7341 | 0.8485 | 0.8463 |
+
+Fold-4 client-bootstrap 95% CI of mean-AUC differences: e_minus_d [-0.0074, +0.0030]; e_minus_b [+0.0458, +0.0701]; d_minus_c [+0.1022, +0.1281]; a_minus_b [-0.0301, -0.0041]

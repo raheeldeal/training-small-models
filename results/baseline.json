@@ -1,0 +1,60 @@
+{
+ "split": {
+  "eval_fold": 4,
+  "n_train_rows": 150000,
+  "n_eval_rows": 236904,
+  "n_train_clients": 68771,
+  "n_eval_clients": 19742,
+  "base_rate_eval": {
+   "target_1": 0.004626346536993888,
+   "target_2": 0.0005318610069901732,
+   "target_3": 0.0036723736196940535,
+   "target_4": 0.0025917671293013205
+  },
+  "overlap_clients": 0
+ },
+ "reference": {
+  "EventGPT_embedding": 0.787,
+  "EventGPT_plus_profile": 0.804,
+  "gate": 0.78
+ },
+ "baseline_logreg_aggregates": {
+  "target_1": {
+   "auc": 0.7749571275294611,
+   "ci95": [
+    0.7649219265881861,
+    0.7873201024817661
+   ],
+   "n_pos_eval": 1096,
+   "n_pos_train": 4211
+  },
+  "target_2": {
+   "auc": 0.7668577974117341,
+   "ci95": [
+    0.7134048843216265,
+    0.8102935721179978
+   ],
+   "n_pos_eval": 126,
+   "n_pos_train": 450
+  },
+  "target_3": {
+   "auc": 0.7768158376559621,
+   "ci95": [
+    0.763539276723943,
+    0.7892848977088914
+   ],
+   "n_pos_eval": 870,
+   "n_pos_train": 3656
+  },
+  "target_4": {
+   "auc": 0.8233242449135337,
+   "ci95": [
+    0.8083303320953557,
+    0.8363742343637918
+   ],
+   "n_pos_eval": 614,
+   "n_pos_train": 2437
+  },
+  "mean_auc": 0.7854887518776728
+ }
+}

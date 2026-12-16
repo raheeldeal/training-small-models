@@ -1,0 +1,28 @@
+{'eval_fold': 4, 'n_train_rows': 150000, 'n_eval_rows': 236904, 'n_train_clients': 68771, 'n_eval_clients': 19742, 'base_rate_eval': {'target_1': 0.004626346536993888, 'target_2': 0.0005318610069901732, 'target_3': 0.0036723736196940535, 'target_4': 0.0025917671293013205}, 'overlap_clients': 0}
+baseline: building aggregate features
+  features (150000, 493) in 45s
+    target_1: AUC 0.7763  CI 0.766-0.789  (eval positives 1096)
+    target_2: AUC 0.7927  CI 0.739-0.838  (eval positives 126)
+    target_3: AUC 0.7788  CI 0.766-0.791  (eval positives 870)
+    target_4: AUC 0.8233  CI 0.809-0.836  (eval positives 614)
+BASELINE aggregates+logreg mean AUC 0.7928
+  train embedded 25,600  (364/s)
+  train embedded 51,200  (367/s)
+  train embedded 76,800  (368/s)
+  train embedded 102,400  (366/s)
+  train embedded 128,000  (366/s)
+  eval embedded 25,600  (392/s)
+  eval embedded 51,200  (394/s)
+  eval embedded 76,800  (394/s)
+  eval embedded 102,400  (395/s)
+  eval embedded 128,000  (395/s)
+  eval embedded 153,600  (396/s)
+  eval embedded 179,200  (396/s)
+  eval embedded 204,800  (396/s)
+  eval embedded 230,400  (396/s)
+    target_1: AUC 0.7419  CI 0.729-0.756  (eval positives 1096)
+    target_2: AUC 0.7823  CI 0.745-0.823  (eval positives 126)
+    target_3: AUC 0.7657  CI 0.752-0.779  (eval positives 870)
+    target_4: AUC 0.7837  CI 0.767-0.800  (eval positives 614)
+PRAGMA frozen embedding + linear: mean AUC 0.7684
+wrote results/probe.json

@@ -1,0 +1,63 @@
+# RUNLOG
+
+2026-12-14 19:13 [1] Env: .venv created. torch 2.14.1 MPS True, numpy 2.2.6, pandas 2.3.3, pyarrow 25.0.1, sklearn 1.7.2. Added matplotlib, datasets, jupyter, nbformat, ipykernel, nbconvert.
+2026-12-14 19:13 [3] HF repo ai-lab/MBD-mini has 4 tarballs: detail (1.97 GB), ptls (1.4 GB, skipped), targets, client_split. Rewrote scripts/download.py to fetch and safely extract tars (trx only; geo/dialog skipped). Download started in background (logs/download.log).
+2026-12-14 19:35 [2] Smoke test on synthetic data (1,500 clients) ran end to end (train + probe). Bug found: probe default max_len (256) exceeded model max_len (64) -> index error. Fixed (probe now uses model max_len).
+2026-12-14 19:35 [3] Data: MBD-mini downloaded + extracted (2.5 GB in data/raw/MBD-mini; geo/dialog/ptls skipped). trx schema: client_id str, event_time timestamp[ns], amount float32, event_type, event_subtype, currency, src_type11/12, dst_type11/12, src_type21/22, src_type31/32 (int32 codes, some nulls). 38,764,930 events, 98,721 clients with events (median 170 events, p95 1,387, max 1.02M; 2021-01 to 2022-12). Targets: 1,202,688 rows = 100,224 clients x 12 report months (2022-02-28 .. 2023-01-31), labels target_1..4 (positive rates 0.45%, 0.05%, 0.38%, 0.25%: very rare). client_split gives 5 client-level folds (~20k clients each).
+  Tokenizer fix in pragma/data.py: loader treated every column pandas turned into float (ints with nulls) as numeric; now only amount is numeric (32 quantile buckets + zero bucket), all others categorical (vocab cap 3000; src_type21 has 3003 values, 93.7% coverage, others 100%). 12 fields per event. Added raw_amount.npy, folds.npy, a Tokenizer class for raw events.
+  Split decision: fold 4 (19,742 clients) is the held-out eval set. Excluded from pretraining AND from probe-head training. Head trains on folds 0-3 rows, scored on fold 4.
+2026-12-14 19:35 [4] Code: output layer computes logits only at masked positions; train.py rewritten (prefetch, resume, checkpoints/last.pt + final.pt with tokenizer vocab inside, logs/loss.csv, periodic loss.png); probe.py rewritten (client-level split, bootstrap CI, aggregates+logreg baseline).
+  Timing on M3 Pro MPS: size s (3.94M params, d=192, 2 event + 4 history layers), batch 32 x 128 events, ~1.45 it/s (~6.5k events/s); bf16 autocast no speedup; B64xL64 and B16xL256 same throughput. Plan: 22,000 steps (~4.2 h), LR 5e-4 cosine, warmup 1000.
+2026-12-14 19:35 [4] Pretraining launched in background (logs/train.log).
+2026-12-14 19:52 [4] PROBLEM: first launch slowed steadily (1.4 -> 0.6 it/s over 500 steps). Cause: picking masked positions with boolean indexing gives a new tensor size every step, which makes Apple's MPS backend slow down. Fix: dense logits with ignore_index (static shapes). Result: stable 2.55 it/s (faster than before). First run killed at step 500 (~25 min lost). Hand-built baseline (probe --baseline --no-model) ran meanwhile: mean AUC 0.7855 on held-out fold 4 (results/baseline.json).
+2026-12-14 19:52 [4] Pretraining RELAUNCHED: size s, 3.94M params, batch 32 x 128 events, 40,000 steps (~4.4 h at 2.5 it/s), LR 5e-4 cosine to 5%, warmup 1000, checkpoint every 1000 steps (resume with --resume). Logs: logs/train.log, logs/loss.csv.
+2026-12-14 20:00 [4] Wrote scripts/embed.py, scripts/inspect_weights.py (tested on step-1000 checkpoint: raw-event path and stored-client path give identical embeddings), demo.ipynb generated (not yet executed; needs final.pt). Waiting on training.
+2026-12-14 20:41 [4] Training at step 7500/40000: train 1.72, held-out val 1.25 (from 4.5 at step 500), 2.53 it/s steady.
+2026-12-14 21:34 [4] Step 14000/40000: train 1.52, held-out 1.13. NOTE: running a probe on the GPU while training halves training speed (both fight over MPS; it dropped to 1.0 it/s until I killed the probe). Probe pipeline checked on CPU with tiny sizes instead (works; numbers meaningless at that size). Added C selection (0.01/0.1/1) on a train-client slice to the probe head. No GPU jobs until training ends (~00:20).
+2026-12-14 22:44 [4] Step 24000/40000: train 1.50, held-out 1.09 (plateau since ~step 12k; slowly improving). Speed ~2.1-2.2 it/s since the Mac is also being used interactively; run may hit the 5 h safety cap shortly before step 40000.
+2026-12-15 00:46 [4] Pretraining DONE: 40,000 steps in 4.92 h, 3.94M params. Final: train loss (label-smoothed) ~1.45, held-out-client masked-token loss 1.04 (log: logs/loss.csv, plot: logs/loss.png). checkpoints/final.pt written.
+2026-12-15 01:05 [5] PROBE (held-out fold 4: 19,742 clients / 236,904 client-months; head trained on 150k rows from folds 0-3, no client overlap; ROC-AUC, 95% bootstrap CI):
+  | label | PRAGMA frozen emb + linear | Aggregates + logreg (last 1000 events) | eval positives |
+  |---|---|---|---|
+  | target_1 | 0.7419 | 0.7763 | 1096 |
+  | target_2 | 0.7823 | 0.7927 | 126 |
+  | target_3 | 0.7657 | 0.7788 | 870 |
+  | target_4 | 0.7837 | 0.8233 | 614 |
+  | MEAN | 0.7684 | 0.7928 | |
+  Verdict: BELOW the 0.78 gate and below EventGPT-embedding 0.787 / 0.804. Pretrained embedding does NOT beat the trivial hand-built aggregates baseline (0.7928) on this split. Results: results/probe.json. Probe took ~17 min (embedding ~380 windows/s).
+  Caveats: baseline sees up to 1000 past events, the model only the last 128 (running a last-128 baseline for a like-for-like check). The split is a single fold, not the 5-fold CV of the published numbers, and uses all 12 report months with very rare labels (target_2 only 126 eval positives, CI +/-0.04).
+2026-12-15 01:13 [5] Like-for-like baseline (aggregates + logreg using only the last 128 events, same window as the model): mean AUC 0.8007 (per label 0.7765, 0.8235, 0.7809, 0.8219; results/baseline_last128.json). So the gap to the pretrained embedding (0.7684) is not a window-length artefact; simple counts beat the embedding on every label.
+  Likely reasons the embedding is below the gate (my read, not tested): (1) short pretraining: 40k steps x 32 windows = ~1.3M windows, held-out loss flattened near 1.04 after ~25k steps; (2) tiny model (3.9M params) and 128-event window, while the best published numbers use much longer histories and more data; (3) masked-field loss spends capacity on fine-grained codes (src_type21 has 3,003 values) that matter little for these 4 labels; (4) a frozen linear head on [USR; mean-pooled] vectors is a weak readout for labels with 0.05-0.5% positive rates; (5) one fold, so CIs are wide (target_2: only 126 positives); (6) EventGPT figures use the 5-fold CV protocol and profile features, so are not exactly comparable.
+2026-12-15 01:13 [6] Deliverables built: scripts/embed.py, scripts/inspect_weights.py (clean: 0 NaN/Inf), demo.ipynb executed clean with plots (nbconvert --execute --inplace; fixed a bug where pragma.plotting forced the Agg backend so figures were missing), USAGE.md. Mid-notebook quick probe (Dec-2022 only, 30k train rows) mean AUC 0.741, noisy (14-52 positives per label).
+2026-12-15 01:13 [7] Git: local commit (no push). final.pt (15.9 MB) is tracked; last.pt (47 MB, optimizer state), data/, .venv/, *.npy are ignored.
+2026-12-15 [8] CV follow-up started: scripts/cv_eval.py (5 folds x 5 methods). LightGBM pip-installed but fails to load (needs Homebrew libomp, not present), so uninstalled; using sklearn HistGradientBoostingClassifier (early stopping on a 15% slice of TRAIN rows only). Smoke test (--fast, 4k clients) passed. Full run: logs/cv_eval.log (aggregates, then embeddings of ~1.2M client-months at ~380/s, ~55 min, resumable, then CV).
+2026-12-15 [8] Embedding slowed from 378/s to ~80/s after ~6 chunks (process grew to 11 GB, swap full from other apps). Restarted; script now takes --max-chunks and a shell loop restarts it every 3 chunks (chunks are cached, so no work lost).
+
+2026-12-15 [8] 5-FOLD CV RESULT (scripts/cv_eval.py; results/cv_results.json, results/cv_table.md; log logs/cv_eval.log)
+Protocol: official MBD fold column; train on 4 folds, test on the 5th, no client in both (asserted). 1,184,652 client-months (98,721 clients; 18,036 label rows dropped because those clients have no events). Training rows per fold: all rows with any positive label plus randomly sampled negatives, 150k total, identical rows for all five methods. GBM = sklearn HistGradientBoostingClassifier (LightGBM pip-installed but needs Homebrew libomp, not present, so not used): 400 iterations max, lr 0.05, 15 leaves, min leaf 50, L2 1.0, early stopping on a random 15% slice of the TRAINING rows only; same settings for c/d/e. Imbalance is handled by keeping every positive and subsampling negatives (AUC is rank-based, so no reweighting). Linear heads: C picked from 0.01/0.1/1 on a client-level slice of train rows. Aggregates use the last 1000 events. Eval on the full held-out fold.
+Leakage checks: events used for both aggregates and embeddings are strictly before midnight after the report date (cutoff = month end + 1 day); verified on 3,000 random rows that every used event is before the cutoff and the next event is not. Labels cover the following month.
+IMPORTANT LEAKAGE CAVEAT: the pretrained model saw the transactions of folds 0-3 during self-supervised pretraining (no labels). For folds 0-3 the embedding model has therefore seen the eval clients' transactions (standard "pretrain on all, probe with CV" protocol of published MBD/PRAGMA-style evaluations). Fold 4 was held out of pretraining and is the only fully clean fold. Aggregates have no such issue. Report fold 4 as the clean number.
+
+| method | t1 | t2 | t3 | t4 | mean (5-fold, +/- std) | clean fold 4 | fold-4 95% CI |
+|---|---|---|---|---|---|---|---|
+| a. Linear probe, embeddings | 0.746 / 0.740 | 0.825 / 0.794 | 0.772 / 0.766 | 0.795 / 0.784 | 0.7843 +/- 0.0078 | 0.7711 | 0.754-0.786 |
+| b. Logreg, aggregates | 0.772 / 0.776 | 0.830 / 0.784 | 0.786 / 0.778 | 0.831 / 0.822 | 0.8046 +/- 0.0102 | 0.7896 | 0.773-0.806 |
+| c. GBM, embeddings | 0.711 / 0.709 | 0.774 / 0.736 | 0.727 / 0.717 | 0.770 / 0.774 | 0.7456 +/- 0.0067 | 0.7341 | 0.717-0.748 |
+| d. GBM, aggregates | 0.825 / 0.826 | 0.871 / 0.860 | 0.861 / 0.856 | 0.857 / 0.852 | 0.8532 +/- 0.0057 | 0.8485 | 0.836-0.862 |
+| e. GBM, embeddings + aggregates | 0.821 / 0.822 | 0.869 / 0.864 | 0.857 / 0.854 | 0.846 / 0.844 | 0.8481 +/- 0.0041 | 0.8463 | 0.836-0.858 |
+
+Per-label cells are `5-fold mean / fold 4`.
+
+| fold | clients | rows | pos target_1 | pos target_2 | pos target_3 | pos target_4 | a | b | c | d | e (mean AUC) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 20,032 | 240,384 | 1058 | 132 | 932 | 631 | 0.7864 | 0.8101 | 0.7516 | 0.8513 | 0.8452 |
+| 1 | 19,598 | 235,176 | 1053 | 106 | 912 | 583 | 0.7841 | 0.8055 | 0.7474 | 0.8497 | 0.8449 |
+| 2 | 19,652 | 235,824 | 1106 | 116 | 883 | 604 | 0.7883 | 0.8012 | 0.7470 | 0.8540 | 0.8492 |
+| 3 | 19,697 | 236,364 | 994 | 96 | 929 | 619 | 0.7913 | 0.8168 | 0.7478 | 0.8627 | 0.8548 |
+| 4 (clean) | 19,742 | 236,904 | 1096 | 126 | 870 | 614 | 0.7711 | 0.7896 | 0.7341 | 0.8485 | 0.8463 |
+
+Fold-4 client-bootstrap 95% CI of mean-AUC differences: e_minus_d [-0.0074, +0.0030]; e_minus_b [+0.0458, +0.0701]; d_minus_c [+0.1022, +0.1281]; a_minus_b [-0.0301, -0.0041]
+
+Reference: baseline logreg fold 4 earlier run 0.793 (last 1000) / 0.801 (last 128 events, not re-run here); gate 0.78; EventGPT 0.787 (embedding) / 0.804 (embedding + profile). Fold 4 here: a 0.771 (earlier probe run: 0.768), b 0.790 (earlier 0.793); small differences come from a different training-row sample.
+Reading: (1) GBM on plain aggregates (0.853 5-fold, 0.849 clean) beats everything and beats the logreg on aggregates by ~0.05. (2) Adding embeddings to the aggregates does not help: e minus d is -0.005 over 5 folds and fold-4 client-bootstrap 95% CI of the difference is [-0.007, +0.003] (zero inside), consistent sign across folds 0-3 as well (d >= e in all five folds). (3) GBM on embeddings alone is worse than the linear probe (0.746 vs 0.784): the embedding is not a good tree input. (4) The linear probe on embeddings is 0.77-0.79: just under the 0.78 gate on the clean fold (0.771), 0.784 5-fold, and below logreg on aggregates. (5) Folds 0-3 are not higher for the embedding than fold 4 by much (a: 0.784-0.791 vs 0.771), so the seen-in-pretraining effect is small, about 0.015.
+Operational notes: embedding ran at ~380/s but slowed to ~80/s once when macOS swap filled (other apps); fixed with --max-chunks restart loop. Not committed: emb_all.npy (1.7 GB), agg_all.npy (2.2 GB). Leftover dirs from my runs, safe to delete: results/emb_chunks, results/fast (delete was blocked in this session).
